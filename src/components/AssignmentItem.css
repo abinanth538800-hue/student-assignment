@@ -1,0 +1,103 @@
+.assignment-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #fff;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.assignment-item:hover {
+  border-color: #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.1);
+}
+
+.assignment-item.completed {
+  background: #f0f7ff;
+  border-color: #90ee90;
+}
+
+.assignment-item.completed h3 {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.assignment-item.overdue {
+  border-color: #ff6b6b;
+  background: #fff5f5;
+}
+
+.assignment-item.overdue .due-date {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+.assignment-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  flex: 1;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  margin-top: 5px;
+  cursor: pointer;
+  accent-color: #667eea;
+}
+
+.assignment-details {
+  flex: 1;
+}
+
+.assignment-details h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+.subject {
+  margin: 5px 0;
+  color: #667eea;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.due-date {
+  margin: 5px 0 0 0;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+.btn-delete {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 5px 10px;
+  transition: transform 0.2s;
+}
+
+.btn-delete:hover {
+  transform: scale(1.2);
+}
+
+@media (max-width: 768px) {
+  .assignment-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .assignment-content {
+    width: 100%;
+  }
+
+  .btn-delete {
+    align-self: flex-end;
+  }
+}
