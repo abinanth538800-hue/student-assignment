@@ -1,0 +1,93 @@
+.current-weather {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 40px;
+  border-radius: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.weather-emoji {
+  font-size: 5rem;
+  min-width: 100px;
+  text-align: center;
+}
+
+.weather-info {
+  flex: 1;
+  min-width: 200px;
+}
+
+.city-name {
+  font-size: 2rem;
+  margin: 0 0 10px 0;
+  font-weight: 600;
+}
+
+.weather-description {
+  font-size: 1.3rem;
+  margin: 5px 0;
+  text-transform: capitalize;
+  opacity: 0.9;
+}
+
+.weather-detail {
+  font-size: 0.95rem;
+  margin: 5px 0 0 0;
+  opacity: 0.8;
+  text-transform: capitalize;
+}
+
+.temperature-section {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.temp-main {
+  font-size: 4rem;
+  font-weight: 700;
+  min-width: 150px;
+  text-align: center;
+}
+
+.temp-details {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.temp-details p {
+  margin: 5px 0;
+}
+
+@media (max-width: 768px) {
+  .current-weather {
+    flex-direction: column;
+    padding: 25px;
+    gap: 20px;
+  }
+
+  .weather-emoji {
+    font-size: 3.5rem;
+  }
+
+  .city-name {
+    font-size: 1.5rem;
+  }
+
+  .weather-description {
+    font-size: 1.1rem;
+  }
+
+  .temp-main {
+    font-size: 2.5rem;
+  }
+
+  .temp-details {
+    font-size: 0.9rem;
+  }
+}

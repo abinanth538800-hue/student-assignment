@@ -1,54 +1,83 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './App.css';
-import AssignmentForm from './components/AssignmentForm';
-import AssignmentList from './components/AssignmentList';
+import SearchBar from './components/SearchBar';
+import CurrentWeather from './components/CurrentWeather';
+import WeatherDetails from './components/WeatherDetails';
+import Forecast from './components/Forecast';
+import LoadingSpinner from './components/LoadingSpinner';
+import ErrorMessage from './components/ErrorMessage';
+import { getCurrentWeather, getForecast } from './services/weatherService';
 
 function App() {
-  const [assignments, setAssignments] = useState([
-    {
-      id: 1,
-      title: 'Math Homework',
-      subject: 'Mathematics',
-      dueDate: '2024-12-20',
-      completed: false,
-    },
-    {
-      id: 2,
-      title: 'Science Project',
-      subject: 'Science',
-      dueDate: '2024-12-25',
-      completed: false,
-    },
-  ]);
+  const [city, setCity] = useState('London');
+  const [currentWeather, setCurrentWeather] = useState(null);
+  const [forecast, setForecast] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [unit, setUnit] = useState('metric'); // metric for Celsius, imperial for Fahrenheit
 
-  const addAssignment = (newAssignment) => {
-    setAssignments([...assignments, { ...newAssignment, id: Date.now() }]);
+  useEffect(() => {
+    fetchWeatherData(city);
+  }, []);
+
+  const fetchWeatherData = async (cityName) => {
+    setLoading(true);
+    setError(null);
+    try {
+      const weatherData = await getCurrentWeather(cityName, unit);
+      const forecastData = await getForecast(cityName, unit);
+      setCurrentWeather(weatherData);
+      setForecast(forecastData);
+      setCity(cityName);
+    } catch (err) {
+      setError(err.message || 'Failed to fetch weather data. Please try again.');
+    } finally {
+      setLoading(false);
+    }
   };
 
-  const deleteAssignment = (id) => {
-    setAssignments(assignments.filter((assignment) => assignment.id !== id));
+  const handleSearch = (searchCity) => {
+    if (searchCity.trim()) {
+      fetchWeatherData(searchCity);
+    }
   };
 
-  const toggleComplete = (id) => {
-    setAssignments(
-      assignments.map((assignment) =>
-        assignment.id === id
-          ? { ...assignment, completed: !assignment.completed }
-          : assignment
-      )
-    );
+  const toggleUnit = () => {
+    const newUnit = unit === 'metric' ? 'imperial' : 'metric';
+    setUnit(newUnit);
+    if (currentWeather) {
+      fetchWeatherData(city);
+    }
   };
 
   return (
     <div className="App">
       <div className="container">
-        <h1>📚 Assignment Tracker</h1>
-        <AssignmentForm onAddAssignment={addAssignment} />
-        <AssignmentList
-          assignments={assignments}
-          onDelete={deleteAssignment}
-          onToggleComplete={toggleComplete}
-        />
+        <header className="header">
+          <h1>🌤️ Weather Dashboard</h1>
+          <button className="unit-toggle" onClick={toggleUnit}>
+            °{unit === 'metric' ? 'F' : 'C'}
+          </button>
+        </header>
+
+        <SearchBar onSearch={handleSearch} />
+
+        {loading && <LoadingSpinner />}
+        {error && <ErrorMessage message={error} />}
+
+        {!loading && !error && currentWeather && (
+          <>
+            <CurrentWeather
+              weather={currentWeather}
+              unit={unit}
+            />
+            <WeatherDetails
+              weather={currentWeather}
+              unit={unit}
+            />
+            {forecast && <Forecast forecast={forecast} unit={unit} />}
+          </>
+        )}
       </div>
     </div>
   );
